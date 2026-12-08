@@ -45,7 +45,7 @@ def report(work, number, records):
     print(page.as_uri())
 
 
-def run_chapter(spark, work, n, pause):
+def run_chapter(spark, work, n, pause, sql_file):
     chapter = work / f"ch{n:02}"
     chapter.mkdir()
     records = []
@@ -67,7 +67,7 @@ def run_chapter(spark, work, n, pause):
             for sql in (ROOT / "course/sql/seed.sql").read_text().split(";"):
                 if sql.strip():
                     spark.sql(sql).collect()
-        source = (ROOT / f"course/sql/ch{n:02}.sql").read_text()
+        source = (sql_file or ROOT / f"course/sql/ch{n:02}.sql").read_text()
         for block in re.split(r"^-- Step \d+.*\n", source, flags=re.M):
             if not block.strip():
                 continue
@@ -106,13 +106,16 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("chapter", nargs="+", type=int, choices=range(1, 31))
     p.add_argument("--step", action="store_true", help="SQL を実行する前に一時停止")
+    p.add_argument("--sql-file", type=Path, help="練習用に編集した SQL ファイル")
     args = p.parse_args()
+    if args.sql_file and (len(args.chapter) != 1 or args.chapter == [1] or not args.sql_file.is_file()):
+        p.error("--sql-file には、第 2 ～ 30 章のうち 1 章と、保存済みの SQL ファイルを指定してください。")
     DATA.mkdir(exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix="run_", dir=DATA))
     spark = start_spark(work) if any(n > 1 for n in args.chapter) else None
     try:
         for n in dict.fromkeys(args.chapter):
-            run_chapter(spark, work, n, args.step)
+            run_chapter(spark, work, n, args.step, args.sql_file)
     finally:
         if spark:
             spark.stop()

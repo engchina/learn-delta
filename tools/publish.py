@@ -51,23 +51,22 @@ def typeset(page):
         text = re.split(r"^> .*?\n\n", source, maxsplit=1, flags=re.M)[1]
         text = text.rsplit("\n\n", 1)[0]
         text = text.replace("../images/", (ROOT / "course/images").as_uri() + "/")
-        first, second = text.split("\n## 2　", 1)
-        second = "## 2　" + second
-        header = f"第{(n-1)//10+1}部　{levels[(n-1)//10]}"
-        sheet(f'<div class="eyebrow">第 {n} 章</div><h1>{title}</h1>' + md(first),
-              header, anchor=f"ch{n}")
         if n == 1:
-            setup, exercise = second.split("![Java", 1)
-            sheet(md(setup), f"第{n}章　{title}")
-            second = "## 環境の確認\n\n![Java" + exercise
-        sheet(md(second), f"第{n}章　{title}")
+            sections = re.split(r"\n(?=## (?:[2-5]　|Windows 側))", text)
+        else:
+            sections = re.split(r"\n(?=## (?:2　|自分で確かめる|端末で|編集して))", text)
+        header = f"第{(n-1)//10+1}部　{levels[(n-1)//10]}"
+        sheet(f'<div class="eyebrow">第 {n} 章</div><h1>{title}</h1>' + md(sections[0]),
+              header, anchor=f"ch{n}")
+        for section in sections[1:]:
+            sheet(md(section), f"第{n}章　{title}")
     for part, level in enumerate(levels):
         body = f'<div class="eyebrow">目次　／　第 {part+1} 部</div><h1>{level}</h1>'
         for idx in range(10 * part, 10 * part + 10):
             body += (f'<a href="#ch{idx+1}"><b>{idx+1:02}</b>'
                      f'<span>{html.escape(titles[idx])}</span><small>{folios[idx]}</small></a>')
         pages[part+2] = (body, "注文帳で学ぶ Delta Lake", "toc", "")
-    guide = (BOOK / "guide.md").read_text()
+    guide = (BOOK / "guide.md").read_text().replace("../course/images/", (ROOT / "course/images").as_uri() + "/")
     for entry in re.split(r"^## ", guide, flags=re.M)[1:]:
         heading, body = entry.split("\n", 1)
         sheet(f'<div class="eyebrow">付録</div><h1>{heading}</h1>' + md(body), "用語・実習の手引き")

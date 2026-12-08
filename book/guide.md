@@ -14,7 +14,7 @@
 
 ## 手が止まったとき
 
-**Windows の画面で sudo が動かない**　スタートメニューから Ubuntu を開きます。PowerShell を使うのは第 1 章の WSL インストールだけです。
+**Windows の画面で sudo が動かない**　スタートメニューから Ubuntu を開きます。第 1 章で WSL のインストールと版の確認が終わったら、Ubuntu 側で操作します。
 
 **tools/lab.py が見つからない**　pwd で現在地を確認し、教材をホームに置いた場合は次を実行します。すでにある作業フォルダーを利用した場合は、その場所に読み替えてください。
 
@@ -27,9 +27,35 @@ python tools/lab.py 5 --step
 
 **Spark が起動しない**　java --version と which python を同じターミナルで確認します。Java 21 が選ばれ、Python のパスが .venv/bin/python で終わることを確かめます。JAR が見つからない場合は bash tools/setup-jars.sh を再実行します。
 
+**途中で止めたとき**　Ctrl と C を同時に押すと、その回の実行を中断できます。再開は、同じ章のコマンドをもう一度実行するところからです。途中まで書き込んだ表は前回の作業場所に残り、今回は新しい表から始まります。
+
 **最初に WARN が表示された**　Spark の起動メッセージは計算結果より先に表示されることがあります。最後に章番号の付いた HTML の保存場所が表示されれば、その章は最後まで実行されています。Traceback で止まったら末尾にあるエラー文と、直前に表示された SQL を確認してください。
 
+**Windows で実行記録を読みたい**　Ubuntu で次のコマンドを実行し、表示されたパスを Windows のエクスプローラーのアドレスバーに貼り付けます。端末に出た run_ で始まるフォルダーを開き、章番号の付いた HTML をダブルクリックします。
+
+```bash
+wslpath -w "$PWD/.lab"
+```
+
 **変更した SQL を元に戻したい**　GitHub の同じ章の「実習 SQL」を開いて元の内容と照合できます。条件の変更を試すときは、編集前のファイルを別名で保存すると便利です。実習を再実行するたびに練習用の表が新しくなるので、前回の行を手作業で消す必要はありません。
+
+## 管理者権限がなく、ensurepip を使えないとき
+
+組織で管理された Ubuntu で、Python 3.12、Java 21、git、curl がすでに利用できる場合の手順です。第 1 章で教材のディレクトリまで移動し、通常の仮想環境の作成が ensurepip のエラーで止まった場合に使います。
+
+```bash
+python3 -m venv --without-pip .venv
+curl -fsSLo .venv/pip.pyz https://bootstrap.pypa.io/pip/pip.pyz
+.venv/bin/python .venv/pip.pyz install pip
+source .venv/bin/activate
+which python
+```
+
+![ensurepip が見つからずに仮想環境の作成が止まった端末](../course/images/ch01/term-ensurepip.png)
+
+*付図 1　ensurepip が使えない場合の表示。画面では、実習用の仮想環境を保ったまま別のディレクトリで再現した。*
+
+1 行目で仮想環境だけを作り、続く 2 行で Python Packaging Authority が配布する pip をその中に導入します。which python の結果が .venv/bin/python で終わったら、第 1 章の「python -m pip install -r requirements.txt」から続けます。
 
 ## 仕様と実装をたどる
 
@@ -41,3 +67,5 @@ python tools/lab.py 5 --step
 - [同時実行制御](https://docs.delta.io/concurrency-control/)　競合が起きる操作の組み合わせと、書き手がコミットに至るまでの段階が説明されています。
 
 本書の実行環境は WSL2、Ubuntu 24.04、Python 3.12、OpenJDK 21、Apache Spark 4.0.0、Delta Lake 4.0.0 です。図版は教材のサンプルデータをこの環境で処理した実行記録から作成しました。
+
+今回の追試では、公開リポジトリを新たに取得し、全 30 章の本文と第 2 ～ 30 章の章末の見本を実行しました。WSL は導入済みのため、Windows の新規インストールと再起動は追試の対象外です。Ubuntu のシステムパッケージは導入予定の確認までを行い、教材専用の Python 環境と JAR は新たに用意しました。[章ごとの SQL と実測結果](https://github.com/engchina/learn-delta/blob/main/book/results.md)

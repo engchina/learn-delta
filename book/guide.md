@@ -68,4 +68,4 @@ which python
 
 本書の実行環境は WSL2、Ubuntu 24.04、Python 3.12、OpenJDK 21、Apache Spark 4.0.0、Delta Lake 4.0.0 です。図版は教材のサンプルデータをこの環境で処理した実行記録から作成しました。
 
-今回の追試では、公開リポジトリを新たに取得し、全 30 章の本文と第 2 ～ 30 章の章末の見本を実行しました。WSL は導入済みのため、Windows の新規インストールと再起動は追試の対象外です。Ubuntu のシステムパッケージは導入予定の確認までを行い、教材専用の Python 環境と JAR は新たに用意しました。[章ごとの SQL と実測結果](https://github.com/engchina/learn-delta/blob/main/book/results.md)
+今回の追試では、公開リポジトリを新たに取得し、全 30 章の本文と第 2 ～ 30 章の章末の見本を実行しました。WSL は導入済みのため、Windows の新規インストールと再起動は追試の対象外です。提供された端末記録で apt install の完了を確認しました。導入後は通常の手順で仮想環境を新しく作成し、第 2 章を実行できました。apt update の実行は未確認です。[章ごとの SQL と実測結果](https://github.com/engchina/learn-delta/blob/main/book/results.md)

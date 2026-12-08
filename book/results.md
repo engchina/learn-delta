@@ -5,7 +5,8 @@
 ## インストールの確認範囲
 
 - Windows 側の一覧で Ubuntu-24.04 が Running、VERSION が 2 であることを確認しました。WSL の新規インストールと再起動は既設の端末では実行していません。
-- Ubuntu の管理者権限が制限されているため、apt による導入はパッケージの解決までをシミュレーションで確認しました。システムへのインストールは行っていません。
+- 提供された Ubuntu の端末記録で、第 1 章の `sudo apt install -y git curl nano python3-venv openjdk-21-jdk-headless` の完了を確認しました。git、curl、nano は導入済みで、JDK と venv 関連の計 5 パッケージが新たに入りました。`sudo apt update` の実行記録は未確認です。
+- 導入後、新しい作業ディレクトリで `python3 -m venv .venv` を実行し、Python 3.12.3 と pip 24.0 が使えることを確認しました。この環境で requirements.txt の依存関係を導入し、準備済みの JAR を使って第 2 章を実行すると、最初の SQL は 2400 を返しました。
 - 新しいクローンと仮想環境で pip による依存関係の導入、JAR のダウンロード、Java と Python の版、Spark の起動を実際に確認しました。別のクローンで ensurepip のエラーを再現し、付録の pip.pyz による復旧後、第 1・2 章を実行しました。
 
 ## 第1章　Ubuntu に実習環境を整える

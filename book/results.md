@@ -1,6 +1,6 @@
 # 全 30 章の実行記録
 
-2026 年 12 月 8 日、WSL 2 の Ubuntu 24.04.3 で教材を GitHub から新たに取得し、各章を順番に実行しました。第 2 ～ 30 章は本文と章末の見本をそれぞれ別のプロセスで実行し、各ステップで Enter を入力しました。以下はその回の HTML 記録から取り出した SQL と出力です。第 13 章の制約違反だけは端末のエラー出力から抜粋しました。
+2026 年 12 月 8 日、WSL 2 の Ubuntu 24.04.3 で教材を GitHub から新たに取得し、各章を順番に実行しました。第 2 ～ 30 章は本文と章末の見本をそれぞれ別のプロセスで実行し、各ステップで Enter を入力しました。以下はその回の HTML 記録から取り出した SQL と出力です。第 13 章の練習は、制約違反に続く照会まで実行できるように改訂し、再実行した結果を掲載しています。
 
 ## インストールの確認範囲
 
@@ -566,8 +566,21 @@ id   amount
 
 [実行した SQL](../course/practice/ch13.sql)
 
+書き込みが拒否された後、同じ実行で次の 2 文を実行しました。
+
+```sql
+SELECT id, amount FROM orders WHERE id = 104;
+SELECT count(*) AS n, sum(amount) AS yen FROM orders;
+```
+
 ```text
-CHECK constraint amount_valid ((amount IS NOT NULL) AND (amount >= 0)) violated by row with values:
+制約 amount_valid により書き込みが拒否されました。
+
+id  amount
+（0 件）
+
+n  yen
+3  4000
 ```
 
 ## 第14章　新規注文と訂正を一度に取り込む

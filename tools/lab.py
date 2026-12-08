@@ -45,6 +45,24 @@ def report(work, number, records):
     print(page.as_uri())
 
 
+def check_rejected_insert(spark, sql, constraint):
+    from py4j.protocol import Py4JJavaError
+
+    try:
+        spark.sql(sql).collect()
+    except Py4JJavaError as error:
+        cause = error.java_exception
+        prefix = f"[DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint {constraint} "
+        while cause is not None:
+            if cause.getClass().getSimpleName() == "DeltaInvariantViolationException":
+                message = cause.getMessage()
+                if message.startswith(prefix):
+                    return f"制約 {constraint} により書き込みが拒否されました。"
+            cause = cause.getCause()
+        raise
+    raise RuntimeError(f"制約 {constraint} に違反するはずの書き込みが成功しました。")
+
+
 def run_chapter(spark, work, n, pause, sql_file):
     chapter = work / f"ch{n:02}"
     chapter.mkdir()
@@ -77,6 +95,11 @@ def run_chapter(spark, work, n, pause, sql_file):
                 input("Enter キーで実行します … ")
             for sql in block.split(";"):
                 if not sql.strip():
+                    continue
+                expected = re.fullmatch(r"-- expect-check ([A-Za-z_][A-Za-z_0-9]*)\n(INSERT\b.+)", sql.strip(), re.S | re.I)
+                if expected:
+                    constraint, insert = expected.groups()
+                    outputs.append(check_rejected_insert(spark, insert, constraint))
                     continue
                 frame = spark.sql(sql)
                 upper = sql.strip().upper()

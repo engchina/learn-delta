@@ -14,7 +14,7 @@ DATA = ROOT / ".lab"
 
 def start_spark(work):
     from pyspark.sql import SparkSession
-    jars = [DATA / "jars" / (a + "-4.0.0.jar") for a in ("delta-spark_2.13", "delta-storage")]
+    jars = [DATA / "jars" / "4.5.0-rc1" / (a + "-4.5.0-rc1-SNAPSHOT.jar") for a in ("delta-spark_4.3_2.13", "delta-storage")]
     if not all(p.is_file() for p in jars):
         sys.exit("先に bash tools/setup-jars.sh を実行してください。")
     os.environ.setdefault("SPARK_LOCAL_IP", "127.0.0.1")

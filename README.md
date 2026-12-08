@@ -60,13 +60,13 @@
 
 ### 実行環境と図版
 
-実習には OSS 版 Delta Lake の Spark コネクター 4.0.0 と PySpark 4.0.0 を使用しています。入力やエラーの読み方を示す図は、Windows PowerShell と WSL 2 の Bash で操作中の端末を撮影しました。数値を照合する図には、同じ実習の HTML 実行記録を使っています。環境によってファイル数やソフトウェアの更新番号は異なります。紙面の仕様と再生成方法は[制作ノート](book/README.md)にまとめました。
+実習には OSS 版 Delta Lake の Spark コネクター 4.5.0 RC1（リリース候補版）と PySpark 4.3.0 を使用しています。入力やエラーの読み方を示す図は、Windows PowerShell と WSL 2 の Bash で操作中の端末を撮影しました。数値を照合する図には、同じ実習の HTML 実行記録を使っています。環境によってファイル数やソフトウェアの更新番号は異なります。紙面の仕様と再生成方法は[制作ノート](book/README.md)にまとめました。
 
 [全 30 章の実行結果と検証範囲](book/results.md)　｜　[用語・トラブルシューティング・章別の参考資料](book/guide.md)
 
 ### さらに深く読む
 
-- [Delta Lake 本体と公式サンプル](https://github.com/delta-io/delta/tree/v4.0.0)
+- [Delta Lake 本体と公式サンプル](https://github.com/delta-io/delta/tree/v4.5.0rc1)
 - [Delta Lake クイックスタート](https://docs.delta.io/quick-start/)
-- [Delta トランザクションログの仕様](https://github.com/delta-io/delta/blob/v4.0.0/PROTOCOL.md)
+- [Delta トランザクションログの仕様](https://github.com/delta-io/delta/blob/v4.5.0rc1/PROTOCOL.md)
 - [WSL のインストール手順](https://learn.microsoft.com/ja-jp/windows/wsl/install)

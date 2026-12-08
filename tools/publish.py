@@ -38,7 +38,7 @@ def typeset(page):
 
     sheet('<span>DELTA LAKE　／　実践入門</span><div class="rule"></div>'
           '<h1>注文帳で学ぶ<br>Delta Lake</h1><p>WSL Ubuntu で始める<br>30 章のハンズオン</p>'
-          '<div class="imprint">Apache Spark 4.0.0　・　Delta Lake 4.0.0</div>', style="cover")
+          '<div class="imprint">Apache Spark 4.3.0　・　Delta Lake 4.5.0 RC1</div>', style="cover")
     intro = (ROOT / "README.md").read_text().split("### 本書の使い方")[1].split("### 第1部")[0]
     sheet('<h1>本書の使い方</h1>' + md(intro), "はじめに")
     for level in levels:

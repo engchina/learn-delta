@@ -59,13 +59,13 @@ which python
 
 ## 仕様と実装をたどる
 
-- [Delta Lake 4.0.0 のソースコード](https://github.com/delta-io/delta/tree/v4.0.0)　本書と同じ版の実装です。公式の examples ディレクトリには、Spark でテーブルを作成・更新する例があります。
-- [ログの仕様書](https://github.com/delta-io/delta/blob/v4.0.0/PROTOCOL.md)　第 21 章の add と remove は「Add File and Remove File」、第 25 章の最低読み手版・書き手版は「Protocol Evolution」に対応します。
+- [Delta Lake 4.5.0 RC1 のソースコード](https://github.com/delta-io/delta/tree/v4.5.0rc1)　本書と同じ版の実装です。公式の examples ディレクトリには、Spark でテーブルを作成・更新する例があります。
+- [ログの仕様書](https://github.com/delta-io/delta/blob/v4.5.0rc1/PROTOCOL.md)　第 21 章の add と remove は「Add File and Remove File」、第 25 章の最低読み手版・書き手版は「Protocol Evolution」に対応します。
 - [テーブルの更新と MERGE](https://docs.delta.io/delta-update/)　第 14・15・28 章で扱う照合条件、入力の重複、更新句の挙動を確認できます。
 - [変更データフィード](https://docs.delta.io/delta-change-data-feed/)　第 22・27 章の変更種別と版の範囲を調べるときに参照してください。
 - [テーブルの保守](https://docs.delta.io/delta-utility/)　履歴、復元、古いファイルの削除を運用に組み込むときの参照先です。
 - [同時実行制御](https://docs.delta.io/concurrency-control/)　競合が起きる操作の組み合わせと、書き手がコミットに至るまでの段階が説明されています。
 
-本書の実行環境は WSL2、Ubuntu 24.04、Python 3.12、OpenJDK 21、Apache Spark 4.0.0、Delta Lake 4.0.0 です。図版は教材のサンプルデータをこの環境で処理した実行記録から作成しました。
+本書の実行環境は WSL2、Ubuntu 24.04、Python 3.12、OpenJDK 21、Apache Spark 4.3.0、Delta Lake 4.5.0 RC1 です。図版は教材のサンプルデータをこの環境で処理した実行記録から作成しました。
 
 今回の追試では、公開リポジトリを新たに取得し、全 30 章の本文と第 2 ～ 30 章の章末の見本を実行しました。WSL は導入済みのため、Windows の新規インストールと再起動は追試の対象外です。提供された端末記録で apt install の完了を確認しました。導入後は通常の手順で仮想環境を新しく作成し、第 2 章を実行できました。apt update の実行は未確認です。[章ごとの SQL と実測結果](https://github.com/engchina/learn-delta/blob/main/book/results.md)

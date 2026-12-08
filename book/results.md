@@ -1,8 +1,10 @@
 # 全 30 章の実行記録
 
-2026 年 12 月 8 日、WSL 2 の Ubuntu 24.04.3 で教材を GitHub から新たに取得し、各章を順番に実行しました。第 2 ～ 30 章は本文と章末の見本をそれぞれ別のプロセスで実行し、各ステップで Enter を入力しました。以下はその回の HTML 記録から取り出した SQL と出力です。第 13 章の練習は、制約違反に続く照会まで実行できるように改訂し、再実行した結果を掲載しています。
+WSL 2 の Ubuntu で PySpark 4.3.0 と Delta Lake 4.5.0 RC1 を使い、全 30 章の本文と第 2 ～ 30 章の練習を実行しました。各章は専用のデータベースで検証しています。以下は実行時の HTML 記録と SQL の照合結果です。
 
 ## インストールの確認範囲
+
+今回の移行では、新しい仮想環境で依存関係の導入と pip check、同梱 JAR の SHA-256 を確認しました。以下は Windows・Ubuntu の初回準備を含む旧環境での検証記録です。
 
 - Windows 側の一覧で Ubuntu-24.04 が Running、VERSION が 2 であることを確認しました。WSL の新規インストールと再起動は既設の端末では実行していません。
 - 提供された Ubuntu の端末記録で、第 1 章の `sudo apt install -y git curl nano python3-venv openjdk-21-jdk-headless` の完了を確認しました。git、curl、nano は導入済みで、JDK と venv 関連の計 5 パッケージが新たに入りました。`sudo apt update` の実行記録は未確認です。
@@ -42,8 +44,8 @@ openjdk 21.0.13.1 2026-11-17
 ```
 
 ```text
-pyspark  4.0.0
-delta-spark  4.0.0
+pyspark  4.3.0
+delta-spark  4.5.0rc1.dev0
 ```
 
 ## 第2章　計算を一つ、Spark に頼んでみる
@@ -1114,7 +1116,9 @@ id   amount
 ```
 
 ```sql
-VACUUM orders RETAIN 168 HOURS DRY RUN;
+ALTER TABLE orders SET TBLPROPERTIES
+('delta.deletedFileRetentionDuration' = 'interval 7 days');
+VACUUM orders DRY RUN;
 SELECT count(*) AS current_orders FROM orders;
 ```
 
